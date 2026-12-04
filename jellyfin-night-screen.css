@@ -1,4 +1,4 @@
-/* Night Screen 2.13.13 — Jellyfin Web
+/* Night Screen 2.13.14 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -81,6 +81,49 @@ body {
     background: rgba(255, 255, 255, .075);
     border-radius: 999px;
     box-shadow: var(--night-glass-shadow);
+}
+
+@media (min-width: 760px) {
+    .skinHeader:not(.osdHeader):has(.headerRight > .headerButton:not(.hide)):not(:has(> .sectionTabs:not(.hide))),
+    .MuiAppBar-root.MuiAppBar-positionFixed:has(> .MuiToolbar-root.padded-left.padded-right:only-child > div > .MuiIconButton-root[aria-controls="app-user-menu"]) {
+        background: transparent !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .skinHeader:not(.osdHeader) .headerRight:has(> .headerButton:not(.hide)),
+    .MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > .MuiStack-root:has(> .MuiButton-root.MuiButton-text) {
+        background: rgba(37, 39, 49, .68);
+        border-radius: 999px;
+        box-shadow: var(--night-glass-shadow);
+    }
+
+    /* Jellyfin renders the action buttons and profile in neighboring wrappers. */
+    .MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > div:has(> .MuiIconButton-root):has(+ div > .MuiIconButton-root[aria-controls="app-user-menu"]),
+    .MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > div:has(> .MuiIconButton-root) + div:has(> .MuiIconButton-root[aria-controls="app-user-menu"]) {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        height: 2.75rem;
+        background: rgba(37, 39, 49, .68);
+        border: 1px solid rgba(240, 245, 255, .09);
+    }
+
+    .MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > div:has(> .MuiIconButton-root):has(+ div > .MuiIconButton-root[aria-controls="app-user-menu"]) {
+        flex-grow: 0;
+        margin-inline-start: auto;
+        border-inline-end: 0;
+        border-start-start-radius: 999px;
+        border-end-start-radius: 999px;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > div:has(> .MuiIconButton-root) + div:has(> .MuiIconButton-root[aria-controls="app-user-menu"]) {
+        padding-inline-end: .2rem;
+        border-inline-start: 0;
+        border-start-end-radius: 999px;
+        border-end-end-radius: 999px;
+    }
 }
 
 .skinHeader .emby-tab-button,
@@ -1280,12 +1323,6 @@ body {
             box-shadow: none;
             -webkit-backdrop-filter: none !important;
             backdrop-filter: none !important;
-        }
-
-        & .skinHeader:not(.osdHeader) .headerButton,
-        & .MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root {
-            background-color: rgba(18, 19, 25, .48);
-            border-radius: 50%;
         }
     }
 
