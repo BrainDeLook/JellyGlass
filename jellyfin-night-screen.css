@@ -1,4 +1,4 @@
-/* Night Screen 2.13.14 — Jellyfin Web
+/* Night Screen 2.13.15 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -84,6 +84,11 @@ body {
 }
 
 @media (min-width: 760px) {
+    .skinHeader:not(.osdHeader) > .headerTop:has(.headerRight > .headerButton:not(.hide)),
+    .MuiAppBar-root .MuiToolbar-root.padded-left.padded-right:has(> div > .MuiIconButton-root[aria-controls="app-user-menu"]) {
+        padding-block-start: 6px;
+    }
+
     .skinHeader:not(.osdHeader):has(.headerRight > .headerButton:not(.hide)):not(:has(> .sectionTabs:not(.hide))),
     .MuiAppBar-root.MuiAppBar-positionFixed:has(> .MuiToolbar-root.padded-left.padded-right:only-child > div > .MuiIconButton-root[aria-controls="app-user-menu"]) {
         background: transparent !important;
