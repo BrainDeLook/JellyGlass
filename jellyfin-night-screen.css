@@ -1,4 +1,4 @@
-/* Night Screen 2.12 — Jellyfin Web
+/* Night Screen 2.13 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -126,6 +126,51 @@ body {
 }
 
 /* Library rails and artwork. Preserve stock layout and all card actions. */
+@media (forced-colors: none) {
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller) {
+        --night-rail-thumb: transparent;
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller):focus-within {
+        --night-rail-thumb: rgba(235, 239, 250, .34);
+    }
+
+    @media (hover: hover) {
+        :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller):hover {
+            --night-rail-thumb: rgba(235, 239, 250, .34);
+        }
+    }
+
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller)::-webkit-scrollbar:horizontal {
+        height: 5px;
+    }
+
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller)::-webkit-scrollbar-track:horizontal,
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller)::-webkit-scrollbar-track-piece:horizontal {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller)::-webkit-scrollbar-thumb:horizontal {
+        background: var(--night-rail-thumb);
+        border-radius: 999px;
+    }
+
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller)::-webkit-scrollbar-thumb:horizontal:hover,
+    :-webkit-any(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller)::-webkit-scrollbar-thumb:horizontal:active {
+        background: rgba(235, 239, 250, .58);
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        :is(.scrollX, .scrollSlider, [is="emby-scroller"]:not(.scrollY), .MuiTabs-scroller) {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(235, 239, 250, .34) transparent;
+        }
+    }
+}
+
 .sectionTitle {
     color: var(--night-text);
     font-size: clamp(1.3rem, 2vw, 1.85rem);
@@ -905,7 +950,6 @@ body {
 
 .layout-mobile #itemDetailPage {
     --night-mobile-poster-width: min(27vw, 8rem);
-    --night-mobile-poster-offset: calc(var(--night-mobile-poster-width) + .75rem);
 }
 
 .layout-mobile #itemDetailPage .detailRibbon {
@@ -961,6 +1005,64 @@ body {
 .layout-mobile #itemDetailPage .itemMiscInfo {
     text-align: start;
     justify-content: flex-start;
+}
+
+/* Keep the portrait on person pages. Media pages use the backdrop and logo. */
+#itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .detailImageContainer {
+    display: none !important;
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .detailPagePrimaryContainer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .65rem;
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .detailPagePrimaryContent {
+    max-width: 86rem;
+}
+
+.layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .detailRibbon .infoWrapper {
+    display: block;
+}
+
+.layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .detailRibbon {
+    padding-bottom: 0;
+}
+
+.layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .detailPagePrimaryContent {
+    padding-top: .65rem;
+}
+
+#itemDetailPage > #itemBackdrop:not(.personBackdrop) ~ .detailPageWrapperContainer .mainDetailButtons {
+    margin-bottom: 0;
+}
+
+/* The companion script supplies the scroll position on older WebViews. */
+html[data-jellyglass-scroll] .backdropContainer .displayingBackdropImage,
+html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.personBackdrop)[style*="background-image: url"] {
+    filter: blur(var(--jellyglass-scroll-blur, 0px));
+}
+
+@supports (timeline-scope: --night-hero) and (animation-range: exit 0px exit 240px) and selector(:has(*)) {
+    html:has(#itemDetailPage:not(.hide) > #itemBackdrop:not(.personBackdrop)) {
+        timeline-scope: --night-hero;
+    }
+
+    #itemDetailPage:not(.hide) > #itemBackdrop:not(.personBackdrop) {
+        view-timeline: --night-hero block;
+    }
+
+    html:has(#itemDetailPage:not(.hide) > #itemBackdrop:not(.personBackdrop)) .backdropContainer .displayingBackdropImage,
+    #itemDetailPage:not(.hide) > #itemBackdrop:not(.personBackdrop)[style*="background-image: url"] {
+        animation: night-backdrop-blur 1ms linear both;
+        animation-timeline: --night-hero;
+        animation-range: exit 0px exit 240px;
+    }
+}
+
+@keyframes night-backdrop-blur {
+    from { filter: blur(0); }
+    to { filter: blur(18px); }
 }
 
 /* Set cinematic heights from native item metadata before any images arrive. */
@@ -1023,16 +1125,15 @@ body {
     }
 
     .layout-mobile #itemDetailPage:has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Episode"], [data-type="Season"])) {
-        --night-logo-width: min(58vw, 20rem, calc(90vw - var(--night-mobile-poster-offset)));
+        --night-logo-width: min(58vw, 20rem);
         --night-logo-height: clamp(3.2rem, 10vh, 6rem);
-        --night-logo-inset: calc(5% + var(--night-mobile-poster-offset));
+        --night-logo-inset: 5%;
         --night-logo-top: .5rem;
 
     }
 
     /* Mobile tags the banner as lazy-hidden synchronously, then assigns its CSS URL. */
     .layout-mobile #itemDetailPage:has(> #itemBackdrop:not(.personBackdrop):is(.lazy-hidden, [style*="background-image: url"])) {
-        --night-mobile-poster-offset: 0px;
         --night-logo-top: -2.75rem;
 
         & > #itemBackdrop {
@@ -1050,10 +1151,6 @@ body {
 
         & .detailRibbon {
             margin-top: -3.25rem;
-        }
-
-        & .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop {
-            display: none;
         }
 
         & h1:is(.itemName, .parentName) {
@@ -1294,7 +1391,7 @@ body {
     .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
         background-color: transparent;
         background-image:
-            linear-gradient(to bottom, rgba(16, 16, 19, .16), transparent 22vh, rgba(16, 16, 19, .32) 48vh, var(--night-bg) 88vh),
+            linear-gradient(to bottom, rgba(16, 16, 19, .16), transparent 22vh, rgba(16, 16, 19, .32) 48vh, rgba(16, 16, 19, .68) 100vh),
             linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .78), rgba(16, 16, 19, .42) 36%, transparent 76%);
         opacity: 1;
     }
@@ -1360,17 +1457,8 @@ body {
     }
 
     .layout-mobile #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) {
-        margin-inline-start: calc(5% + var(--night-mobile-poster-offset));
-        width: min(58vw, 20rem, calc(90vw - var(--night-mobile-poster-offset)));
-    }
-
-    .layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop):-webkit-any(.lazy-hidden, [style*="background-image: url"]) ~ .detailLogo:not(.hide) {
         margin-inline-start: 5%;
         width: min(58vw, 20rem);
-    }
-
-    .layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop):-webkit-any(.lazy-hidden, [style*="background-image: url"]) ~ .detailPageWrapperContainer .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop {
-        display: none;
     }
 
     #itemDetailPage > .detailLogo:not(.hide):not(.lazy-hidden):not([data-src])[style*="background-image: url"] {
