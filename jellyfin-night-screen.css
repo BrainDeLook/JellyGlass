@@ -1,4 +1,4 @@
-/* Night Screen 2.13.1 — Jellyfin Web
+/* Night Screen 2.13.2 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -574,6 +574,15 @@ body {
     font-size: clamp(1rem, 1.25vw, 1.15rem);
     line-height: 1.65;
     text-shadow: 0 1px 5px rgba(0, 0, 0, .85);
+}
+
+#itemDetailPage .detailSectionContent .overview + .overview-controls {
+    justify-content: flex-start;
+}
+
+#itemDetailPage .detailSectionContent .overview-controls > .overview-expand {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
 }
 
 #itemDetailPage .detailSectionContent .tagline {
