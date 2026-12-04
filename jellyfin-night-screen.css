@@ -1,4 +1,4 @@
-/* Night Screen 2.11 — Jellyfin Web
+/* Night Screen 2.12 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -604,7 +604,9 @@ body {
 
 /* Episode rows on season pages */
 #itemDetailPage .listItem-largeImage[data-type="Episode"] {
+    --night-episode-thumb-width: clamp(7rem, 21vw, 18rem);
     box-sizing: border-box;
+    width: 100%;
     margin: 0 0 .65rem;
     padding: .65rem;
     border: 1px solid transparent;
@@ -620,6 +622,8 @@ body {
 }
 
 #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemImage {
+    width: var(--night-episode-thumb-width) !important;
+    height: calc(var(--night-episode-thumb-width) * .5625) !important;
     margin: 0;
     border-radius: .55rem;
     overflow: hidden;
@@ -651,6 +655,24 @@ body {
 
 #itemDetailPage .listItem-largeImage[data-type="Episode"] .secondary {
     color: var(--night-muted);
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-overview,
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-bottomoverview {
+    overflow: hidden;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-overview > bdi,
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-bottomoverview > bdi {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-overview p,
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-bottomoverview p {
+    margin: 0;
 }
 
 #itemDetailPage .listItem-largeImage[data-type="Episode"] .listViewUserDataButtons {
@@ -836,6 +858,48 @@ body {
     :-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile {
         grid-area: 3 / 1;
         width: min(45vw, 11rem);
+    }
+}
+
+/* A season already has episode thumbnails and a backdrop. */
+@supports selector(:has(*)) {
+    #itemDetailPage:has(.mainDetailButtons > .btnPlaystate[data-type="Season"]) .detailImageContainer {
+        display: none !important;
+    }
+
+    #itemDetailPage:has(.mainDetailButtons > .btnPlaystate[data-type="Season"]) .detailPagePrimaryContainer,
+    #itemDetailPage:has(.mainDetailButtons > .btnPlaystate[data-type="Season"]) .detailRibbon .infoWrapper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #itemDetailPage:has(.mainDetailButtons > .btnPlaystate[data-type="Season"]) .detailPagePrimaryContent {
+        max-width: 86rem;
+    }
+
+    .layout-mobile #itemDetailPage:has(.mainDetailButtons > .btnPlaystate[data-type="Season"]) {
+        --night-mobile-poster-offset: 0px;
+    }
+
+    .layout-mobile #itemDetailPage:has(.mainDetailButtons > .btnPlaystate[data-type="Season"]) .detailRibbon .infoWrapper > :not(.detailImageContainer) {
+        grid-column: 1;
+    }
+}
+
+/* Older WebViews can identify the list but cannot select its ancestors. */
+@supports not selector(:has(*)) {
+    @media (min-width: 42.01rem) {
+        :-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailRibbon {
+            grid-column: 1;
+        }
+
+        :-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile {
+            grid-row: 1;
+        }
+
+        :-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContent {
+            grid-column: 1 / -1;
+            max-width: 86rem;
+        }
     }
 }
 
