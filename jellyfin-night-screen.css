@@ -1,4 +1,4 @@
-/* Night Screen 2.13.4 — Jellyfin Web
+/* Night Screen 2.13.5 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -18,6 +18,7 @@
     --night-blur: 14px;
     --night-gutter: clamp(1.25rem, 5vw, 6rem);
     --night-art-direction: 90deg;
+    --night-art-fade: rgba(16, 16, 19, .12) 54%, rgba(16, 16, 19, .30) 75%, rgba(16, 16, 19, .57) 89%, rgba(16, 16, 19, .83) 96%, var(--night-bg) 100%;
     --night-glass-shadow: inset 0 0 0 1px rgba(240, 245, 255, .09), 0 5px 16px rgba(0, 0, 0, .20);
     --night-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 
@@ -1115,7 +1116,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
             & .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
                 background-color: transparent;
                 background-image:
-                    linear-gradient(to bottom, rgba(16, 16, 19, .34), transparent 22vh, rgba(16, 16, 19, .35) 47vh, var(--night-bg) 88vh),
+                    linear-gradient(to bottom, rgba(16, 16, 19, .34), transparent 22%, var(--night-art-fade)),
                     linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .93) 0%, rgba(16, 16, 19, .68) 27%, transparent 69%);
                 opacity: 1;
             }
@@ -1170,9 +1171,11 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
     /* Mobile tags the banner as lazy-hidden synchronously, then assigns its CSS URL. */
     .layout-mobile #itemDetailPage:has(> #itemBackdrop:not(.personBackdrop):is(.lazy-hidden, [style*="background-image: url"])) {
         --night-logo-top: -2.75rem;
+        --night-banner-overlap: clamp(4rem, 11vh, 7rem);
 
         & > #itemBackdrop {
-            height: clamp(15rem, 49vh, 31rem);
+            height: calc(clamp(15rem, 49vh, 31rem) + var(--night-banner-overlap));
+            margin-bottom: calc(-1 * var(--night-banner-overlap));
             background-position: center 24%;
         }
 
@@ -1180,7 +1183,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, transparent 31%, rgba(16, 16, 19, .52) 69%, var(--night-bg));
+            background: linear-gradient(to bottom, transparent 31%, var(--night-art-fade));
             pointer-events: none;
         }
 
@@ -1376,7 +1379,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
 
     #itemDetailPage:not(.hide) {
         --night-legacy-banner-height: 40vh;
-        --night-legacy-banner-overlap: clamp(8rem, 26vh, 18rem);
+        --night-legacy-banner-overlap: clamp(10rem, 33vh, 23rem);
         --night-legacy-logo-height: clamp(3.75rem, 11vh, 7rem);
         --night-legacy-logo-gap: .6rem;
         display: grid;
@@ -1412,7 +1415,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
         bottom: 0;
         left: 0;
         background-image:
-            linear-gradient(to bottom, transparent 34%, rgba(16, 16, 19, .40) 64%, var(--night-bg)),
+            linear-gradient(to bottom, transparent 34%, var(--night-art-fade)),
             linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .62), transparent 70%);
         pointer-events: none;
     }
@@ -1426,7 +1429,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
     .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
         background-color: transparent;
         background-image:
-            linear-gradient(to bottom, rgba(16, 16, 19, .16), transparent 22vh, rgba(16, 16, 19, .32) 48vh, rgba(16, 16, 19, .68) 100vh),
+            linear-gradient(to bottom, rgba(16, 16, 19, .16), transparent 22%, var(--night-art-fade)),
             linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .78), rgba(16, 16, 19, .42) 36%, transparent 76%);
         opacity: 1;
     }
