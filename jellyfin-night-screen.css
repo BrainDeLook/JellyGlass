@@ -1,0 +1,1382 @@
+/* Night Screen 2.11 — Jellyfin Web
+   Paste this file into Custom CSS on top of Jellyfin's Dark theme.
+   Enable Backdrops and the details banner in Display for the full effect.
+*/
+
+:root {
+    --night-bg: #101013;
+    --night-surface: #242429;
+    --night-panel-glass: rgba(25, 28, 38, .36);
+    --night-control-glass: linear-gradient(160deg, rgba(121, 130, 149, .20), rgba(30, 34, 46, .28));
+    --night-menu-glass: rgba(26, 28, 38, .68);
+    --night-border: rgba(255, 255, 255, .16);
+    --night-text: #fbfaf9;
+    --night-muted: #ceccd3;
+    --night-accent: #e4e6ed;
+    --night-focus: #fff;
+    --night-radius: 15px;
+    --night-blur: 14px;
+    --night-gutter: clamp(1.25rem, 5vw, 6rem);
+    --night-art-direction: 90deg;
+    --night-glass-shadow: inset 0 0 0 1px rgba(240, 245, 255, .09), 0 5px 16px rgba(0, 0, 0, .20);
+    --night-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+    --jf-palette-background-default: var(--night-bg);
+    --jf-palette-background-paper: var(--night-surface);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-text-primary: var(--night-text);
+    --jf-palette-text-secondary: var(--night-muted);
+    --jf-palette-primary-main: var(--night-accent);
+    --jf-palette-primary-contrastText: var(--night-bg);
+    --jf-palette-divider: var(--night-border);
+    --jf-card-borderRadius: var(--night-radius);
+}
+
+[dir="rtl"] {
+    --night-art-direction: 270deg;
+}
+
+html:not(.transparentDocument),
+.backgroundContainer:not(.backgroundContainer-transparent) {
+    background-color: var(--night-bg);
+}
+
+body {
+    font-family: var(--night-font);
+    color: var(--night-text);
+}
+
+.backgroundContainer:not(.withBackdrop):not(.backgroundContainer-transparent) {
+    background-image: radial-gradient(ellipse at 70% -20%, #282630, transparent 62%);
+}
+
+/* Fixed navigation keeps Jellyfin's measured height and scroll offsets. */
+.skinHeader:not(.osdHeader),
+.MuiAppBar-root.MuiAppBar-positionFixed {
+    color: var(--night-text);
+    background: #1b1b20;
+    box-shadow: inset 0 -1px rgba(255, 255, 255, .08);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .skinHeader:not(.osdHeader),
+    .MuiAppBar-root.MuiAppBar-positionFixed {
+        background: var(--night-panel-glass);
+        -webkit-backdrop-filter: blur(var(--night-blur)) saturate(145%) !important;
+        backdrop-filter: blur(var(--night-blur)) saturate(145%) !important;
+    }
+}
+
+.MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > .MuiStack-root:has(> .MuiButton-root.MuiButton-text) {
+    background: rgba(255, 255, 255, .075);
+    border-radius: 999px;
+    box-shadow: var(--night-glass-shadow);
+}
+
+.skinHeader .emby-tab-button,
+.MuiAppBar-root .MuiTab-root,
+.MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > .MuiStack-root > .MuiButton-root.MuiButton-text {
+    color: var(--night-muted);
+    border-radius: 999px;
+    font-family: var(--night-font);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.skinHeader .emby-tab-button.emby-tab-button-active,
+.MuiAppBar-root .MuiTab-root.Mui-selected,
+.MuiAppBar-root .MuiToolbar-root.padded-left.padded-right > .MuiStack-root > .MuiButton-root.MuiButton-text.MuiButton-colorPrimary {
+    color: #141416;
+    background: linear-gradient(#fff, #dfdfe4);
+}
+
+.MuiAppBar-root .MuiTabs-indicator {
+    opacity: 0;
+}
+
+.mainDrawer,
+.MuiPaper-root.MuiDrawer-paper {
+    color: var(--night-text);
+    background: var(--night-menu-glass);
+    box-shadow: var(--night-glass-shadow);
+}
+
+.navMenuOption-selected,
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    color: var(--night-text);
+    background-color: rgba(255, 255, 255, .15);
+}
+
+.dialog,
+.actionSheet,
+.MuiPaper-root.MuiDialog-paper,
+.MuiPaper-root.MuiMenu-paper {
+    color: var(--night-text);
+    background: var(--night-menu-glass);
+    border-radius: var(--night-radius);
+    box-shadow: var(--night-glass-shadow), 0 16px 48px rgba(0, 0, 0, .32);
+}
+
+.paperList:not(.paperList-clear),
+.visualCardBox {
+    background: var(--night-panel-glass);
+    border-radius: var(--night-radius);
+    box-shadow: var(--night-glass-shadow);
+}
+
+/* Library rails and artwork. Preserve stock layout and all card actions. */
+.sectionTitle {
+    color: var(--night-text);
+    font-size: clamp(1.3rem, 2vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.homeSectionsContainer > .verticalSection + .verticalSection {
+    margin-block-start: clamp(.85rem, 2.5vw, 2.4rem);
+}
+
+/* Continue Watching and Next Up already provide landscape images and playback actions. */
+.homeSectionsContainer .itemsContainer.scrollSlider[data-monitor="videoplayback,markplayed"] > .overflowBackdropCard {
+    --night-rail-tile: clamp(16rem, 29vw, 34rem);
+    width: var(--night-rail-tile);
+    flex: 0 0 var(--night-rail-tile);
+}
+
+@media (min-width: 1000px) {
+    /* A wider first Continue Watching tile keeps the same image height as its neighbours. */
+    .homeSectionsContainer > .verticalSection > h2.sectionTitle + [is="emby-scroller"] > .scrollSlider[data-monitor="videoplayback,markplayed"] > .overflowBackdropCard:first-child {
+        width: calc(var(--night-rail-tile) * 1.35);
+        flex-basis: calc(var(--night-rail-tile) * 1.35);
+    }
+
+    .homeSectionsContainer > .verticalSection > h2.sectionTitle + [is="emby-scroller"] > .scrollSlider[data-monitor="videoplayback,markplayed"] > .overflowBackdropCard:first-child .cardPadder-overflowBackdrop {
+        padding-bottom: 41.67%;
+    }
+}
+
+.homeSectionsContainer .cardText-first,
+.homeSectionsContainer .cardText-secondary {
+    text-align: start;
+    padding-inline: .2rem;
+}
+
+.card:not(.personCard) .cardScalable,
+.card:not(.personCard) .cardImageContainer,
+.card:not(.personCard) .cardOverlayContainer {
+    border-radius: var(--night-radius);
+}
+
+.cardScalable {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .32);
+    transition: box-shadow .18s ease;
+}
+
+.cardText-first,
+.cardText-first a {
+    color: var(--night-text);
+    font-weight: 600;
+}
+
+.cardText-first .textActionButton {
+    white-space: inherit;
+    overflow-wrap: inherit;
+    line-height: inherit;
+}
+
+.cardText-secondary,
+.cardText-secondary a {
+    color: var(--night-muted);
+}
+
+.itemProgressBar {
+    background-color: rgba(17, 17, 19, .68);
+}
+
+.itemProgressBarForeground:not(.itemProgressBarForeground-recording) {
+    background-color: var(--night-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .cardScalable {
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, .36), 0 12px 30px rgba(0, 0, 0, .6);
+    }
+}
+
+.card,
+.cardBox,
+.cardContent,
+.cardOverlayButton,
+.btnCardOptions,
+.detailButton,
+#itemDetailPage .listItem-largeImage[data-type="Episode"] {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cardBox:focus:not(:focus-visible),
+.cardContent:focus:not(:focus-visible),
+.cardOverlayButton:focus:not(:focus-visible),
+.btnCardOptions:focus:not(:focus-visible),
+.detailButton:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Draw keyboard and remote focus over the artwork, following its corners. */
+.cardScalable::after,
+.cardScalable > .cardContent::after {
+    content: var(--night-card-focus-content, none);
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: inset 0 0 0 2px var(--night-focus);
+}
+
+.layout-tv .card:focus > .cardBox > .cardScalable::after {
+    --night-card-focus-content: "";
+}
+
+@supports selector(:focus-visible) {
+    .card:focus-visible > .cardBox > .cardScalable::after,
+    .cardBox:focus-visible > .cardScalable::after,
+    .cardScalable > .cardContent:focus-visible::after {
+        --night-card-focus-content: "";
+    }
+
+    .cardOverlayButton:focus-visible,
+    .btnCardOptions:focus-visible {
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 2px var(--night-focus);
+    }
+
+    .cardText .textActionButton:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: .15em;
+    }
+}
+
+@supports not selector(:focus-visible) {
+    .card:focus-within > .cardBox > .cardScalable::after {
+        --night-card-focus-content: "";
+    }
+}
+
+/* Put Jellyfin's existing video captions over the artwork, including lazy-loaded art. */
+@supports selector(&) and selector(:has(*)) {
+    .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox):has(
+        > .cardScalable > .cardImageContainer:is([data-src]:not([data-src=""]), [style*="background-image: url"])
+    ):is(
+        :has(> .cardFooter-transparent .cardText-first),
+        :has(> .cardText-first):not(:has(> .cardText-secondary ~ .cardText-secondary))
+    ) {
+        --night-card-inset: clamp(.55rem, 1.15vw, 1rem);
+        --night-card-label-end: var(--night-card-inset);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto auto;
+        isolation: isolate;
+
+        & > .cardScalable {
+            grid-area: 1 / 1 / 4 / 2;
+        }
+
+        & > .cardScalable > .cardImageContainer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(to bottom, transparent 29%, rgba(12, 12, 15, .47) 61%, rgba(12, 12, 15, .96));
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13);
+            pointer-events: none;
+        }
+
+        & > .cardText-first,
+        & > .cardText-secondary,
+        & > .cardFooter-transparent {
+            grid-column: 1;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        & > .cardText-first {
+            grid-row: 2;
+        }
+
+        & > .cardText-secondary {
+            grid-row: 3;
+        }
+
+        & > .cardFooter-transparent {
+            grid-row: 2 / 4;
+            align-self: end;
+            margin: 0;
+        }
+
+        & > .cardText:not(.cardText-first, .cardText-secondary) {
+            display: none;
+        }
+
+        & > .cardText,
+        & > .cardFooter-transparent .cardText {
+            margin: 0;
+            padding-block: 0;
+            padding-inline: var(--night-card-inset) var(--night-card-label-end);
+            text-align: start !important;
+            text-shadow: 0 1px 5px #000;
+        }
+
+        & > .cardText-first,
+        & > .cardFooter-transparent .cardText-first {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            font-size: clamp(.84rem, 1.12vw, 1.08rem);
+            font-weight: 680;
+            line-height: 1.19;
+        }
+
+        & > .cardText-secondary,
+        & > .cardFooter-transparent .cardText-secondary {
+            color: #e3e1e6;
+            font-size: clamp(.72rem, .9vw, .89rem);
+            line-height: 1.35;
+            margin-block-start: .2em;
+        }
+
+        & > .cardText-secondary,
+        &:not(:has(> .cardText-secondary)) > .cardText-first,
+        & > .cardFooter-transparent {
+            margin-block-end: var(--night-card-inset);
+        }
+
+        & > .cardText a,
+        & > .cardFooter-transparent :is(a, button) {
+            color: inherit;
+            pointer-events: auto;
+        }
+
+        &:has(> .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered), > .cardFooter-transparent .btnCardOptions) {
+            --night-card-label-end: calc(var(--night-card-inset) + 2.75rem);
+        }
+
+        & > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) {
+            display: inline-grid;
+            place-items: center;
+            inset-inline-end: .25rem;
+            bottom: .28rem;
+            inline-size: 2.75rem;
+            block-size: 2.75rem;
+            padding: 0;
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(15, 15, 18, .72);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .26);
+        }
+
+        & > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) ~ .cardOverlayButton-br:not(.cardOverlayButton-centered) {
+            bottom: 3.25rem;
+        }
+
+        & > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) .cardOverlayButtonIcon {
+            background: transparent !important;
+        }
+
+        /* Portraits are too narrow for a title and a touch target side by side. */
+        &:has(> .cardScalable > .cardPadder:is(.cardPadder-portrait, .cardPadder-mixedPortrait, .cardPadder-overflowPortrait)) {
+            grid-template-rows: auto auto auto;
+
+            & > .cardScalable {
+                grid-row: 1;
+            }
+
+            & > .cardScalable > .cardImageContainer::before {
+                background: none;
+            }
+
+            & > .cardText-first,
+            & > .cardFooter-transparent .cardText-first {
+                padding-top: .55rem;
+            }
+
+            &:not(:has(> .cardFooter-transparent .btnCardOptions)) {
+                --night-card-label-end: var(--night-card-inset);
+            }
+
+            & > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) {
+                inset-inline: .25rem auto;
+                top: .28rem;
+                bottom: auto;
+            }
+
+            & > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) ~ .cardOverlayButton-br:not(.cardOverlayButton-centered) {
+                top: 3.25rem;
+            }
+        }
+
+        & .itemProgressBar {
+            height: .22rem;
+        }
+
+        & :is(.playedIndicator, .countIndicator) {
+            color: #fff;
+            background: rgba(15, 15, 18, .79);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+        }
+    }
+
+    .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]):is(:hover, :focus-within) > .cardBox .cardOverlayButton {
+        border-radius: 999px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .layout-desktop .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox {
+        transition: translate .18s ease;
+    }
+
+    .layout-desktop .card:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]):hover > .cardBox {
+        translate: 0 -2px;
+    }
+}
+
+.mainDetailButtons .detailButton:focus-visible,
+.skinHeader :focus-visible,
+.MuiAppBar-root .Mui-focusVisible,
+.MuiDrawer-paper .Mui-focusVisible {
+    outline: 2px solid var(--night-focus);
+    outline-offset: -2px;
+}
+
+.itemDetailPage.noBackdropTransparency .detailPageWrapperContainer {
+    background: var(--night-bg);
+}
+
+.itemDetailPage .detailRibbon {
+    background: transparent;
+}
+
+.itemDetailPage .itemName {
+    color: var(--night-text);
+    font-weight: 700;
+    letter-spacing: -.032em;
+    line-height: 1.12;
+    text-wrap: balance;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .66);
+}
+
+#itemDetailPage .nameContainer > .itemName,
+#itemDetailPage .nameContainer > .parentName {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+
+#itemDetailPage .nameContainer > .subtitle {
+    margin-left: 0;
+    padding-left: 0;
+    margin-right: 0;
+    padding-right: 0;
+}
+
+.itemDetailPage .detailLogo {
+    filter: drop-shadow(0 5px 16px rgba(0, 0, 0, .73));
+}
+
+.itemDetailPage .itemMiscInfo,
+.itemDetailPage .tagline {
+    color: var(--night-muted);
+}
+
+.itemDetailPage .itemMiscInfo .mediaInfoText {
+    border-color: rgba(255, 255, 255, .30);
+    border-radius: .35rem;
+    padding-inline: .35em;
+}
+
+#itemDetailPage .itemMiscInfo {
+    min-width: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 5px #000;
+}
+
+#itemDetailPage .detailSectionContent {
+    min-width: 0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#itemDetailPage .detailSectionContent .overview {
+    max-width: 68ch;
+    margin: .65rem 0;
+    color: var(--night-text);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.65;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .85);
+}
+
+#itemDetailPage .detailSectionContent .tagline {
+    margin: .65rem 0 .4rem;
+    line-height: 1.35;
+}
+
+#itemDetailPage .trackSelections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: start;
+    gap: .65rem .85rem;
+    margin: 0 0 1rem;
+    min-width: 0;
+}
+
+#itemDetailPage .trackSelections .selectContainer {
+    position: relative;
+    display: block;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+}
+
+#itemDetailPage .trackSelections .selectLabel {
+    display: block;
+    margin: 0 0 .35rem;
+    color: var(--night-muted);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+#itemDetailPage .trackSelections .selectArrowContainer {
+    top: auto;
+    bottom: 1.375rem;
+    inset-inline-end: .75rem;
+    transform: translateY(50%);
+    color: var(--night-muted);
+    line-height: 1;
+    pointer-events: none;
+}
+
+#itemDetailPage .trackSelections .selectArrow {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.itemDetailPage .trackSelections .detailTrackSelect {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 2.75rem;
+    background: var(--night-control-glass);
+    color: var(--night-text);
+    border-color: transparent;
+    border-radius: .8rem;
+    box-shadow: var(--night-glass-shadow);
+}
+
+#itemDetailPage .trackSelections select.detailTrackSelect {
+    height: 2.75rem;
+    padding: .5rem .75rem;
+    padding-inline-end: 2.4rem;
+    text-overflow: ellipsis;
+}
+
+#itemDetailPage .trackSelections .detailTrackSelect option {
+    background-color: var(--night-surface);
+    color: var(--night-text);
+}
+
+#itemDetailPage .trackSelections .detailTrackSelect:focus {
+    transform: none;
+    box-shadow: inset 0 0 0 2px var(--night-focus);
+}
+
+/* Episode rows on season pages */
+#itemDetailPage .listItem-largeImage[data-type="Episode"] {
+    box-sizing: border-box;
+    margin: 0 0 .65rem;
+    padding: .65rem;
+    border: 1px solid transparent;
+    border-radius: var(--night-radius);
+    background: var(--night-panel-glass);
+    color: var(--night-text);
+    box-shadow: var(--night-glass-shadow);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+}
+
+.layout-tv #itemDetailPage .listItem-largeImage[data-type="Episode"]:focus {
+    border-color: var(--night-focus);
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemImage {
+    margin: 0;
+    border-radius: .55rem;
+    overflow: hidden;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemImageButton {
+    border-radius: 50%;
+    background: var(--night-control-glass);
+    color: #fff;
+    box-shadow: var(--night-glass-shadow);
+    font-size: 1.25rem !important;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemBody {
+    min-width: 0;
+    padding: .25rem .75rem;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemBodyText,
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-bottomoverview {
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemBodyText:first-child {
+    font-weight: 650;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .secondary {
+    color: var(--night-muted);
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listViewUserDataButtons {
+    display: flex;
+    flex-shrink: 0;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemButton {
+    padding: .5rem;
+    border-radius: 50%;
+    background: var(--night-control-glass);
+    box-shadow: var(--night-glass-shadow);
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemButton + .listItemButton {
+    margin-inline-start: .3rem;
+}
+
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemButton:hover,
+#itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemButton:focus-visible {
+    background-color: rgba(243, 246, 255, .19);
+}
+
+@supports selector(:focus-visible) {
+    #itemDetailPage .listItem-largeImage[data-type="Episode"]:focus-visible {
+        border-color: var(--night-focus);
+    }
+
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemImageButton:focus-visible,
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemButton:focus-visible {
+        box-shadow: inset 0 0 0 2px var(--night-focus);
+    }
+
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] button:focus:not(:focus-visible) {
+        outline: none;
+    }
+}
+
+@media (max-width: 50em) {
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] > .listItem-content {
+        flex-wrap: wrap;
+    }
+
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemBody {
+        flex: 1 1 50%;
+    }
+
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] .listViewUserDataButtons {
+        flex-basis: 100%;
+        justify-content: flex-end;
+        margin-top: .5rem;
+    }
+
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItem-bottomoverview {
+        margin: 0;
+    }
+}
+
+.itemDetailPage .mainDetailButtons {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.itemDetailPage .mainDetailButtons .detailButton {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 3rem;
+    min-height: 3rem;
+    justify-content: center;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--night-control-glass);
+    color: var(--night-text);
+    box-shadow: var(--night-glass-shadow);
+}
+
+.itemDetailPage .mainDetailButtons .detailButton.btnPlay {
+    flex-direction: row;
+    align-items: center;
+    min-width: 6rem;
+    padding-inline: 1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, .90), transparent 65%),
+        linear-gradient(155deg, rgba(253, 254, 255, .88), rgba(218, 228, 246, .77));
+    color: #151518;
+    box-shadow: var(--night-glass-shadow);
+}
+
+/* Legacy Play/Resume has a localized title but no visible label. */
+@supports selector(button:has(span)) {
+    .itemDetailPage .mainDetailButtons .detailButton.btnPlay[title]:not([title=""]):not(:has(.detailButton-text))::after {
+        content: attr(title);
+        margin-inline-start: .45rem;
+        font-family: var(--night-font);
+        font-size: .97rem;
+        font-weight: 650;
+    }
+}
+
+.layout-tv .mainDetailButtons .detailButton:focus {
+    outline: 2px solid var(--night-focus);
+    outline-offset: 2px;
+}
+
+.mainDetailButtons .detailButton.btnPlay:focus-visible {
+    outline: 2px solid var(--night-focus);
+    outline-offset: 3px;
+}
+
+#itemDetailPage .mainDetailButtons .detailButton-text {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .itemDetailPage .mainDetailButtons .detailButton:not(:disabled):hover {
+        background-color: rgba(243, 246, 255, .19);
+    }
+
+    .itemDetailPage .mainDetailButtons .detailButton.btnPlay:not(:disabled):hover {
+        background-color: rgba(255, 255, 255, .45);
+    }
+}
+
+/* A real grid keeps the header, poster and body clear of Jellyfin's positioned poster. */
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 15vw, 14rem);
+    column-gap: clamp(1.25rem, 4vw, 4rem);
+    row-gap: clamp(1.25rem, 3vw, 2rem);
+    padding-left: var(--night-gutter);
+    padding-right: var(--night-gutter);
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailRibbon {
+    grid-area: 1 / 1 / 2 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 62rem;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailRibbon .infoWrapper {
+    box-sizing: border-box;
+    width: 100%;
+    flex: none;
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContent {
+    grid-area: 2 / 1;
+    min-width: 0;
+    max-width: 62rem;
+    padding: 0;
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile {
+    grid-area: 2 / 2;
+    min-width: 0;
+}
+
+:-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile .card {
+    position: static;
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+@media (max-width: 42rem) {
+    :-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    :-webkit-any(.layout-desktop, .layout-tv) #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile {
+        grid-area: 3 / 1;
+        width: min(45vw, 11rem);
+    }
+}
+
+.layout-mobile #itemDetailPage {
+    --night-mobile-poster-width: min(27vw, 8rem);
+    --night-mobile-poster-offset: calc(var(--night-mobile-poster-width) + .75rem);
+}
+
+.layout-mobile #itemDetailPage .detailRibbon {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: start;
+    min-width: 0;
+    padding: 0;
+}
+
+.layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop):not(.lazy-hidden):not([style*="background-image: url"]) {
+    height: 3.25rem;
+    margin-top: 0;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop {
+    grid-area: 1 / 1 / 4 / 2;
+    width: var(--night-mobile-poster-width);
+    margin-inline-end: .75rem;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop:empty {
+    display: none;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop .card {
+    position: static;
+    float: none;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper > :not(.detailImageContainer) {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .mainDetailButtons {
+    padding: 0;
+    justify-content: flex-start;
+}
+
+.layout-mobile #itemDetailPage .nameContainer > .itemName,
+.layout-mobile #itemDetailPage .nameContainer > .parentName,
+.layout-mobile #itemDetailPage .itemMiscInfo {
+    text-align: start;
+    justify-content: flex-start;
+}
+
+/* Set cinematic heights from native item metadata before any images arrive. */
+@supports selector(&) and selector(:has(*)) {
+    :is(.layout-desktop, .layout-tv):not(.transparentDocument) {
+        &:has(#itemDetailPage:not(.hide) .mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Episode"], [data-type="Season"])) {
+            & .skinHeader:not(.osdHeader),
+            & .MuiAppBar-root.MuiAppBar-positionFixed {
+                background: linear-gradient(to bottom, rgba(16, 16, 19, .74), rgba(16, 16, 19, .40));
+                box-shadow: none;
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important;
+            }
+
+            & .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
+                background-color: transparent;
+                background-image:
+                    linear-gradient(to bottom, rgba(16, 16, 19, .34), transparent 22vh, rgba(16, 16, 19, .35) 47vh, var(--night-bg) 88vh),
+                    linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .93) 0%, rgba(16, 16, 19, .68) 27%, transparent 69%);
+                opacity: 1;
+            }
+
+            & .backdropContainer .displayingBackdropImage {
+                background-position: center 33%;
+            }
+        }
+
+        & #itemDetailPage:not(.hide):has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Episode"], [data-type="Season"])) {
+            --night-logo-width: clamp(10rem, 29vw, 27rem);
+            --night-logo-height: clamp(4.5rem, 12vh, 8rem);
+            --night-logo-inset: var(--night-gutter);
+
+            & > #itemBackdrop {
+                display: block;
+                height: clamp(10rem, 36vh, 27rem);
+            }
+
+            & .detailPageWrapperContainer {
+                background: transparent;
+            }
+
+            & h1:is(.itemName, .parentName) {
+                margin-block: 0 .6rem;
+                color: var(--night-text);
+                font-size: clamp(2.45rem, 4.7vw, 5.3rem);
+                font-weight: 710;
+                letter-spacing: -.055em;
+                line-height: 1.02;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                text-wrap: pretty;
+                text-shadow: 0 2px 14px rgba(0, 0, 0, .72);
+            }
+
+        }
+
+        & #itemDetailPage:has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"])):has(> .detailLogo:not(.hide):is([data-src]:not([data-src=""]), [style*="background-image: url"])) > #itemBackdrop {
+            height: clamp(9rem, 28vh, 21rem);
+        }
+    }
+
+    .layout-mobile #itemDetailPage:has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Episode"], [data-type="Season"])) {
+        --night-logo-width: min(58vw, 20rem, calc(90vw - var(--night-mobile-poster-offset)));
+        --night-logo-height: clamp(3.2rem, 10vh, 6rem);
+        --night-logo-inset: calc(5% + var(--night-mobile-poster-offset));
+        --night-logo-top: .5rem;
+
+    }
+
+    /* Mobile tags the banner as lazy-hidden synchronously, then assigns its CSS URL. */
+    .layout-mobile #itemDetailPage:has(> #itemBackdrop:not(.personBackdrop):is(.lazy-hidden, [style*="background-image: url"])) {
+        --night-mobile-poster-offset: 0px;
+        --night-logo-top: -2.75rem;
+
+        & > #itemBackdrop {
+            height: clamp(15rem, 49vh, 31rem);
+            background-position: center 24%;
+        }
+
+        & > #itemBackdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 31%, rgba(16, 16, 19, .52) 69%, var(--night-bg));
+            pointer-events: none;
+        }
+
+        & .detailRibbon {
+            margin-top: -3.25rem;
+        }
+
+        & .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop {
+            display: none;
+        }
+
+        & h1:is(.itemName, .parentName) {
+            margin-block: 0 .5rem;
+            color: var(--night-text);
+            font-size: clamp(1.85rem, 7vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -.045em;
+            line-height: 1.04;
+            overflow-wrap: anywhere;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, .76);
+        }
+    }
+
+    /* The loaded logo replaces the visible title in the same slot. A pending or
+       failed logo leaves the text in place, and the heading stays accessible. */
+    #itemDetailPage:not(.hide):has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"])):has(
+        > .detailLogo:not(.hide):is([data-src]:not([data-src=""]), [style*="background-image: url"])
+    ) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "banner" "details";
+        align-content: start;
+
+        & > #itemBackdrop {
+            grid-area: banner;
+        }
+
+        & > .detailPageWrapperContainer {
+            grid-area: details;
+            min-width: 0;
+        }
+
+        & > .detailLogo:not(.hide) {
+            display: block;
+            grid-area: details;
+            place-self: start;
+            position: relative;
+            inset: auto;
+            margin-inline-start: var(--night-logo-inset, var(--night-gutter));
+            margin-block-start: var(--night-logo-top, 0px);
+            width: var(--night-logo-width, min(48vw, 20rem));
+            height: var(--night-logo-height, 5rem);
+            background-position: left center;
+            opacity: 0;
+            animation: none;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        [dir="rtl"] & > .detailLogo:not(.hide),
+        &[dir="rtl"] > .detailLogo:not(.hide) {
+            background-position: right center;
+        }
+
+        & .nameContainer {
+            min-height: var(--night-logo-height, 5rem);
+        }
+
+        & .nameContainer > h1.itemName {
+            font-size: clamp(1.25rem, 2.8vw, 2.1rem);
+            letter-spacing: -.025em;
+        }
+
+        &:has(> .detailLogo:not(.hide, .lazy-hidden, [data-src])[style*="background-image: url"]) {
+            & > .detailLogo {
+                opacity: 1;
+            }
+
+            & .nameContainer > :is(h1.itemName, h4.itemName.originalTitle) {
+                clip-path: inset(50%);
+                pointer-events: none;
+            }
+        }
+    }
+}
+
+/* Older WebEngine builds can use the native card types and the logo's following sibling. */
+@supports not (selector(&) and selector(:has(*))) {
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) {
+        --night-card-inset: clamp(.55rem, 1.15vw, .9rem);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr auto auto;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardScalable {
+        grid-area: 1 / 1 / 4 / 2;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardScalable > .cardImageContainer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: inherit;
+        background: linear-gradient(transparent 27%, rgba(12, 12, 15, .55) 63%, rgba(12, 12, 15, .96));
+        pointer-events: none;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first,
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first + .cardText-secondary,
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardFooter-transparent {
+        grid-column: 1;
+        min-width: 0;
+        margin: 0;
+        padding: 0 var(--night-card-inset);
+        text-align: start !important;
+        text-shadow: 0 1px 5px #000;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first {
+        grid-row: 2;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first + .cardText-secondary {
+        grid-row: 3;
+        padding-top: .2em;
+        padding-bottom: var(--night-card-inset);
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardFooter-transparent {
+        grid-row: 2 / 4;
+        align-self: end;
+        padding-bottom: var(--night-card-inset);
+    }
+
+    .layout-mobile .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardFooter-transparent .btnCardOptions {
+        position: static;
+        float: none;
+        margin: 0 0 .25rem auto !important;
+        display: block;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first:last-child {
+        padding-bottom: var(--night-card-inset);
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first,
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardFooter-transparent .cardText-first {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        line-height: 1.2;
+    }
+
+    .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > :-webkit-any(.cardText-first, .cardText-secondary, .cardFooter-transparent) :-webkit-any(a, button) {
+        pointer-events: auto;
+    }
+
+    .card:-webkit-any(.portraitCard, .overflowPortraitCard, .mixedPortraitCard, .overflowMixedPortraitCard):-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardScalable {
+        grid-row: 1;
+    }
+
+    .card:-webkit-any(.portraitCard, .overflowPortraitCard, .mixedPortraitCard, .overflowMixedPortraitCard):-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardScalable > .cardImageContainer::before {
+        background: none;
+    }
+
+    .card:-webkit-any(.portraitCard, .overflowPortraitCard, .mixedPortraitCard, .overflowMixedPortraitCard):-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardText-first,
+    .card:-webkit-any(.portraitCard, .overflowPortraitCard, .mixedPortraitCard, .overflowMixedPortraitCard):-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardFooter-transparent .cardText-first {
+        padding-top: .55rem;
+    }
+
+    .layout-mobile .card:-webkit-any([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"]) > .cardBox:not(.visualCardBox) > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) {
+        left: .25rem;
+        right: auto;
+        top: .25rem;
+        bottom: auto;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: .25rem;
+    }
+
+    [dir="rtl"].layout-mobile .card > .cardBox:not(.visualCardBox) > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered),
+    .layout-mobile [dir="rtl"] .card > .cardBox:not(.visualCardBox) > .cardScalable > .cardOverlayButton-br:not(.cardOverlayButton-centered) {
+        left: auto;
+        right: .25rem;
+    }
+
+    #itemDetailPage:not(.hide) {
+        --night-legacy-banner-height: 40vh;
+        --night-legacy-banner-overlap: clamp(8rem, 26vh, 18rem);
+        --night-legacy-logo-height: clamp(3.75rem, 11vh, 7rem);
+        --night-legacy-logo-gap: .6rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "banner" "details";
+        align-content: start;
+    }
+
+    #itemDetailPage > #itemBackdrop {
+        grid-area: banner;
+    }
+
+    #itemDetailPage > .detailPageWrapperContainer {
+        grid-area: details;
+        min-width: 0;
+        position: relative;
+        background: transparent;
+    }
+
+    /* An inline banner needs to continue behind the details just like the global backdrop. */
+    #itemDetailPage > #itemBackdrop:not(.personBackdrop):-webkit-any(.lazy-hidden, [style*="background-image: url"]) {
+        height: calc(var(--night-legacy-banner-height) + var(--night-legacy-banner-overlap));
+        margin-bottom: calc(-1 * var(--night-legacy-banner-overlap));
+        background-attachment: scroll;
+        background-position: center 33%;
+    }
+
+    #itemDetailPage > #itemBackdrop:not(.personBackdrop):-webkit-any(.lazy-hidden, [style*="background-image: url"])::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background-image:
+            linear-gradient(to bottom, transparent 34%, rgba(16, 16, 19, .40) 64%, var(--night-bg)),
+            linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .62), transparent 70%);
+        pointer-events: none;
+    }
+
+    @media (orientation: portrait) and (max-width: 40em) {
+        .layout-mobile #itemDetailPage:not(.hide) {
+            --night-legacy-banner-height: 30vh;
+        }
+    }
+
+    .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
+        background-color: transparent;
+        background-image:
+            linear-gradient(to bottom, rgba(16, 16, 19, .16), transparent 22vh, rgba(16, 16, 19, .32) 48vh, var(--night-bg) 88vh),
+            linear-gradient(var(--night-art-direction), rgba(16, 16, 19, .78), rgba(16, 16, 19, .42) 36%, transparent 76%);
+        opacity: 1;
+    }
+
+    .backdropContainer .displayingBackdropImage {
+        background-position: center 33%;
+    }
+
+    #itemDetailPage .mainDetailButtons .detailButton {
+        margin: 0 .5rem .5rem 0 !important;
+    }
+
+    [dir="rtl"] #itemDetailPage .mainDetailButtons .detailButton {
+        margin: 0 0 .5rem .5rem !important;
+    }
+
+    #itemDetailPage .mainDetailButtons .btnPlay[is="emby-button"][title]:not([title=""])::after {
+        content: attr(title);
+        min-width: 0;
+        margin-inline-start: .45rem;
+        font-size: .97rem;
+        font-weight: 650;
+    }
+
+    #itemDetailPage .nameContainer > h1.itemName {
+        font-size: clamp(1.6rem, 4vw, 3.75rem);
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) {
+        display: block;
+        grid-area: details;
+        align-self: start;
+        justify-self: start;
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        margin-top: var(--night-legacy-logo-gap);
+        margin-inline-start: var(--night-gutter);
+        width: clamp(9rem, 34vw, 25rem);
+        height: var(--night-legacy-logo-height);
+        background-position: left center;
+        opacity: 0;
+        animation: none;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    [dir="rtl"] #itemDetailPage > .detailLogo:not(.hide),
+    #itemDetailPage[dir="rtl"] > .detailLogo:not(.hide) {
+        background-position: right center;
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer {
+        min-height: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap));
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer > .parentName:first-child {
+        padding-top: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap));
+    }
+
+    .layout-mobile #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) {
+        margin-inline-start: calc(5% + var(--night-mobile-poster-offset));
+        width: min(58vw, 20rem, calc(90vw - var(--night-mobile-poster-offset)));
+    }
+
+    .layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop):-webkit-any(.lazy-hidden, [style*="background-image: url"]) ~ .detailLogo:not(.hide) {
+        margin-inline-start: 5%;
+        width: min(58vw, 20rem);
+    }
+
+    .layout-mobile #itemDetailPage > #itemBackdrop:not(.personBackdrop):-webkit-any(.lazy-hidden, [style*="background-image: url"]) ~ .detailPageWrapperContainer .detailRibbon .infoWrapper > .detailImageContainer.hide-desktop {
+        display: none;
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):not(.lazy-hidden):not([data-src])[style*="background-image: url"] {
+        opacity: 1;
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):not(.lazy-hidden):not([data-src])[style*="background-image: url"] ~ .detailPageWrapperContainer .nameContainer > h1.itemName,
+    #itemDetailPage > .detailLogo:not(.hide):not(.lazy-hidden):not([data-src])[style*="background-image: url"] ~ .detailPageWrapperContainer .nameContainer > h1.itemName + h4.originalTitle {
+        clip-path: inset(50%);
+        pointer-events: none;
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer > h1.itemName {
+        font-size: clamp(1.25rem, 2.8vw, 2.1rem);
+    }
+}
+
+/* Style the stock player controls in place, keeping the subtitle area clear. */
+.videoOsdBottom .osdControls {
+    background: var(--night-panel-glass);
+    border-radius: var(--night-radius);
+    box-shadow: var(--night-glass-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .mainDrawer,
+    .MuiPaper-root.MuiDrawer-paper,
+    .dialog,
+    .actionSheet,
+    .MuiPaper-root.MuiDialog-paper,
+    .MuiPaper-root.MuiMenu-paper,
+    #itemDetailPage .listItem-largeImage[data-type="Episode"],
+    .videoOsdBottom .osdControls {
+        -webkit-backdrop-filter: blur(var(--night-blur)) saturate(135%);
+        backdrop-filter: blur(var(--night-blur)) saturate(135%);
+    }
+
+    .itemDetailPage .mainDetailButtons .detailButton,
+    .itemDetailPage .trackSelections .detailTrackSelect,
+    #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemImageButton {
+        -webkit-backdrop-filter: blur(5px) saturate(155%);
+        backdrop-filter: blur(5px) saturate(155%);
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --night-radius: 12px;
+        --night-blur: 10px;
+    }
+
+    .itemDetailPage .mainDetailButtons {
+        gap: .45rem;
+    }
+
+    .homeSectionsContainer .itemsContainer.scrollSlider[data-monitor="videoplayback,markplayed"] > .overflowBackdropCard {
+        --night-rail-tile: 70vw;
+    }
+}
+
+/* TV layout keeps the clear focus ring and uses solid navigation. */
+.layout-tv .skinHeader:not(.osdHeader),
+.layout-tv .MuiAppBar-root.MuiAppBar-positionFixed {
+    background: #1b1b20;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cardScalable {
+        transition: none;
+    }
+}
