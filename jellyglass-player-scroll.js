@@ -19,7 +19,7 @@
             offset = Math.max(offset, element.scrollTop);
         }
 
-        const blur = Math.min(18, offset * 18 / 240);
+        const blur = Math.min(18, Math.max(0, offset - 72) * 18 / 240);
         root.toggleAttribute('data-jellyglass-scroll', blur > 0);
         root.style.setProperty('--jellyglass-scroll-blur', `${blur.toFixed(2)}px`);
     }

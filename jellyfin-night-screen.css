@@ -1,4 +1,4 @@
-/* Night Screen 2.13.2 — Jellyfin Web
+/* Night Screen 2.13.3 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -1069,7 +1069,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
     #itemDetailPage:not(.hide) > #itemBackdrop:not(.personBackdrop)[style*="background-image: url"] {
         animation: night-backdrop-blur 1ms linear both;
         animation-timeline: --night-hero;
-        animation-range: exit 0px exit 240px;
+        animation-range: exit 72px exit 312px;
     }
 }
 
