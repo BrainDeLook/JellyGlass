@@ -1,4 +1,4 @@
-/* Night Screen 2.13.11 — Jellyfin Web
+/* Night Screen 2.13.12 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -18,7 +18,16 @@
     --night-blur: 14px;
     --night-gutter: clamp(1.25rem, 5vw, 6rem);
     --night-art-direction: 90deg;
-    --night-art-fade: rgba(16, 16, 19, .12) 54%, rgba(16, 16, 19, .37) 75%, rgba(16, 16, 19, .64) 89%, rgba(16, 16, 19, .87) 96%, var(--night-bg) 100%;
+    --night-art-fade:
+        rgba(16, 16, 19, 0) 36%,
+        rgba(16, 16, 19, .06) 45%,
+        rgba(16, 16, 19, .21) 55%,
+        rgba(16, 16, 19, .43) 65%,
+        rgba(16, 16, 19, .66) 75%,
+        rgba(16, 16, 19, .86) 85%,
+        rgba(16, 16, 19, .96) 92%,
+        rgba(16, 16, 19, .99) 97%,
+        var(--night-bg) 100%;
     --night-glass-shadow: inset 0 0 0 1px rgba(240, 245, 255, .09), 0 5px 16px rgba(0, 0, 0, .20);
     --night-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 
