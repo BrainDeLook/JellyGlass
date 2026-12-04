@@ -1,4 +1,4 @@
-/* Night Screen 2.13.8 — Jellyfin Web
+/* Night Screen 2.13.9 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -714,30 +714,9 @@ body {
 }
 
 #itemDetailPage .detailSectionContent .overview-controls > .overview-expand {
-    margin-inline-start: 0;
+    margin: 0;
+    padding-block: .1rem;
     padding-inline-start: 0;
-}
-
-@supports selector(:has(*)) {
-    #itemDetailPage .detailSectionContent:has(> .overview + .overview-controls > .overview-expand:not(.hide, [hidden])) {
-        display: grid;
-        grid-template-columns: minmax(0, 68ch) fit-content(40%);
-    }
-
-    #itemDetailPage .detailSectionContent:has(> .overview + .overview-controls > .overview-expand:not(.hide, [hidden])) > * {
-        grid-column: 1 / -1;
-    }
-
-    #itemDetailPage .detailSectionContent:has(> .overview + .overview-controls > .overview-expand:not(.hide, [hidden])) > .overview {
-        grid-column: 1;
-    }
-
-    #itemDetailPage .detailSectionContent:has(> .overview + .overview-controls > .overview-expand:not(.hide, [hidden])) > .overview + .overview-controls {
-        grid-column: 2;
-        align-self: end;
-        margin: 0 0 .65rem;
-        padding-inline-start: .65rem;
-    }
 }
 
 #itemDetailPage .detailSectionContent .tagline {
