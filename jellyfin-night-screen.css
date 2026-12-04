@@ -1,4 +1,4 @@
-/* Night Screen 2.13.5 — Jellyfin Web
+/* Night Screen 2.13.6 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -96,6 +96,16 @@ body {
     opacity: 0;
 }
 
+.MuiAppBar-root > .MuiToolbar-dense.padded-left.padded-right .MuiButtonGroup-root {
+    border-radius: 999px;
+    background: var(--night-control-glass);
+    box-shadow: var(--night-glass-shadow);
+}
+
+.MuiAppBar-root > .MuiToolbar-dense.padded-left.padded-right .MuiButtonGroup-grouped {
+    border-color: var(--night-border);
+}
+
 .mainDrawer,
 .MuiPaper-root.MuiDrawer-paper {
     color: var(--night-text);
@@ -112,11 +122,21 @@ body {
 .dialog,
 .actionSheet,
 .MuiPaper-root.MuiDialog-paper,
-.MuiPaper-root.MuiMenu-paper {
+.MuiPaper-root.MuiMenu-paper,
+:is(#filter-popover, #sort-popover, #selectview-popover) > .MuiPopover-paper {
     color: var(--night-text);
     background: var(--night-menu-glass);
     border-radius: var(--night-radius);
     box-shadow: var(--night-glass-shadow), 0 16px 48px rgba(0, 0, 0, .32);
+}
+
+#filter-popover .MuiAccordion-root {
+    background: transparent;
+    border: 0;
+}
+
+#filter-popover .MuiAccordion-root + .MuiAccordion-root {
+    border-top: 1px solid rgba(255, 255, 255, .09);
 }
 
 .paperList:not(.paperList-clear),
@@ -124,6 +144,69 @@ body {
     background: var(--night-panel-glass);
     border-radius: var(--night-radius);
     box-shadow: var(--night-glass-shadow);
+}
+
+#searchPage .searchFieldsInner {
+    gap: .75rem;
+    max-width: 60rem;
+    padding: .3rem .5rem;
+    border-radius: .95rem;
+    background: var(--night-control-glass);
+    box-shadow: var(--night-glass-shadow);
+}
+
+#searchPage .searchfields-icon {
+    align-self: center;
+    margin: 0;
+    padding-inline-start: .45rem;
+    color: var(--night-muted);
+    font-size: 1.4rem;
+}
+
+#searchPage .searchfields-txtSearch {
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: .45rem .65rem;
+    border: 0;
+    border-radius: .6rem;
+    background: transparent;
+    color: var(--night-text);
+}
+
+#searchPage .searchfields-txtSearch:focus {
+    box-shadow: inset 0 0 0 1px var(--night-focus);
+}
+
+#searchPage .searchSuggestionsList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem;
+    max-width: 60rem;
+    margin-inline: auto;
+}
+
+#searchPage .searchSuggestionsList > div {
+    max-width: 100%;
+}
+
+#searchPage .searchSuggestionsList .button-link {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    border-radius: 1rem;
+    background: var(--night-control-glass);
+    box-shadow: var(--night-glass-shadow);
+}
+
+#searchPage .searchSuggestionsList .button-link:hover {
+    background-color: rgba(243, 246, 255, .09);
+}
+
+#searchPage .searchSuggestionsList .button-link:focus-visible {
+    outline: 2px solid var(--night-focus);
+    outline-offset: 2px;
 }
 
 /* Library rails and artwork. Preserve stock layout and all card actions. */
@@ -230,6 +313,19 @@ body {
     white-space: inherit;
     overflow-wrap: inherit;
     line-height: inherit;
+}
+
+.itemsContainer.vertical-wrap .cardBox > .cardText-first {
+    min-height: 2.6em;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.itemsContainer.vertical-wrap .cardBox > .cardText-first > .textActionButton {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 .cardText-secondary,
@@ -534,10 +630,22 @@ body {
 }
 
 #itemDetailPage .nameContainer > .subtitle {
-    margin-left: 0;
-    padding-left: 0;
-    margin-right: 0;
-    padding-right: 0;
+    margin: 0 0 .45rem;
+    padding: 0;
+    font-size: clamp(1.15rem, 2.3vw, 1.85rem);
+    text-align: start;
+    text-wrap: pretty;
+}
+
+#itemDetailPage .nameContainer > h1.parentName {
+    margin-inline: 0;
+    padding-inline: 0;
+    text-align: start;
+}
+
+#itemDetailPage .nameContainer > h4.originalTitle {
+    text-align: start;
+    margin-inline: 0;
 }
 
 .itemDetailPage .detailLogo {
@@ -732,6 +840,7 @@ body {
 
 #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemBodyText:first-child {
     font-weight: 650;
+    font-size: 1.05rem;
 }
 
 #itemDetailPage .listItem-largeImage[data-type="Episode"] .secondary {
@@ -799,6 +908,7 @@ body {
 
     #itemDetailPage .listItem-largeImage[data-type="Episode"] .listItemBody {
         flex: 1 1 50%;
+        padding-inline-end: 0;
     }
 
     #itemDetailPage .listItem-largeImage[data-type="Episode"] .listViewUserDataButtons {
@@ -1155,8 +1265,12 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
 
         }
 
-        & #itemDetailPage:has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"])):has(> .detailLogo:not(.hide):is([data-src]:not([data-src=""]), [style*="background-image: url"])) > #itemBackdrop {
+        & #itemDetailPage:has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Episode"], [data-type="Season"])):has(> .detailLogo:not(.hide):is([data-src]:not([data-src=""]), [style*="background-image: url"])) > #itemBackdrop {
             height: clamp(9rem, 28vh, 21rem);
+        }
+
+        & #itemDetailPage:has(.mainDetailButtons > .btnPlaystate:is([data-type="Episode"], [data-type="Season"])) > #itemBackdrop {
+            height: clamp(6rem, 19vh, 14rem);
         }
     }
 
@@ -1205,13 +1319,14 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
 
     /* The loaded logo replaces the visible title in the same slot. A pending or
        failed logo leaves the text in place, and the heading stays accessible. */
-    #itemDetailPage:not(.hide):has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"])):has(
+    #itemDetailPage:not(.hide):has(.mainDetailButtons > .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Episode"], [data-type="Season"])):has(
         > .detailLogo:not(.hide):is([data-src]:not([data-src=""]), [style*="background-image: url"])
     ) {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "banner" "details";
         align-content: start;
+        --night-logo-slot: calc(var(--night-logo-height, 5rem) + max(0px, var(--night-logo-top, 0px)) + var(--night-logo-metadata-gap));
 
         & > #itemBackdrop {
             grid-area: banner;
@@ -1245,12 +1360,17 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
         }
 
         & .nameContainer {
-            min-height: calc(var(--night-logo-height, 5rem) + max(0px, var(--night-logo-top, 0px)) + var(--night-logo-metadata-gap));
+            min-height: var(--night-logo-slot);
         }
 
-        & .nameContainer > h1.itemName {
+        & .nameContainer > :is(h1.itemName, h1.parentName) {
             font-size: clamp(1.25rem, 2.8vw, 2.1rem);
             letter-spacing: -.025em;
+        }
+
+        & .nameContainer > h1.parentName {
+            min-height: var(--night-logo-slot);
+            margin-block: 0;
         }
 
         &:has(> .detailLogo:not(.hide, .lazy-hidden, [data-src])[style*="background-image: url"]) {
@@ -1258,9 +1378,19 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
                 opacity: 1;
             }
 
-            & .nameContainer > :is(h1.itemName, h4.itemName.originalTitle) {
+            & .nameContainer > :is(h1.itemName, h1.itemName + h4.originalTitle) {
                 clip-path: inset(50%);
                 pointer-events: none;
+            }
+
+            & .nameContainer > h1.parentName:not(:focus-within) {
+                height: var(--night-logo-slot);
+                overflow: hidden;
+                opacity: 0;
+            }
+
+            &:has(.nameContainer > h1.parentName:focus-within) > .detailLogo {
+                opacity: 0;
             }
         }
     }
@@ -1490,8 +1620,20 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
         min-height: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap) + var(--night-logo-metadata-gap));
     }
 
-    #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer > .parentName:first-child {
-        padding-top: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap) + var(--night-logo-metadata-gap));
+    #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer > h1.parentName {
+        min-height: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap) + var(--night-logo-metadata-gap));
+        margin-block: 0;
+        font-size: clamp(1.25rem, 2.8vw, 2.1rem);
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):not(.lazy-hidden):not([data-src])[style*="background-image: url"] ~ .detailPageWrapperContainer .nameContainer > h1.parentName:not(:focus-within) {
+        opacity: 0;
+    }
+
+    #itemDetailPage > .detailLogo:not(.hide):not(.lazy-hidden):not([data-src])[style*="background-image: url"] ~ .detailPageWrapperContainer .nameContainer > h1.parentName:focus-within {
+        position: relative;
+        z-index: 4;
+        background: var(--night-panel-glass);
     }
 
     .layout-mobile #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) {
@@ -1521,6 +1663,19 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
     box-shadow: var(--night-glass-shadow);
 }
 
+.videoOsdBottom .osdControls .osdTitle {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.videoOsdBottom .osdControls .buttons button {
+    border-radius: 999px;
+}
+
+.videoOsdBottom .osdControls .buttons button:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--night-focus);
+}
+
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .mainDrawer,
     .MuiPaper-root.MuiDrawer-paper,
@@ -1528,6 +1683,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
     .actionSheet,
     .MuiPaper-root.MuiDialog-paper,
     .MuiPaper-root.MuiMenu-paper,
+    :is(#filter-popover, #sort-popover, #selectview-popover) > .MuiPopover-paper,
     #itemDetailPage .listItem-largeImage[data-type="Episode"],
     .videoOsdBottom .osdControls {
         -webkit-backdrop-filter: blur(var(--night-blur)) saturate(135%);
