@@ -1,4 +1,4 @@
-/* Night Screen 2.13 — Jellyfin Web
+/* Night Screen 2.13.1 — Jellyfin Web
    Paste this file into Custom CSS on top of Jellyfin's Dark theme.
    Enable Backdrops and the details banner in Display for the full effect.
 */
@@ -526,6 +526,10 @@ body {
     white-space: normal;
     overflow: visible;
     overflow-wrap: anywhere;
+}
+
+#itemDetailPage {
+    --night-logo-metadata-gap: clamp(.85rem, 1.5vw, 1.35rem);
 }
 
 #itemDetailPage .nameContainer > .subtitle {
@@ -1207,7 +1211,7 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
         }
 
         & .nameContainer {
-            min-height: var(--night-logo-height, 5rem);
+            min-height: calc(var(--night-logo-height, 5rem) + max(0px, var(--night-logo-top, 0px)) + var(--night-logo-metadata-gap));
         }
 
         & .nameContainer > h1.itemName {
@@ -1449,11 +1453,11 @@ html[data-jellyglass-scroll] #itemDetailPage:not(.hide) > #itemBackdrop:not(.per
     }
 
     #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer {
-        min-height: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap));
+        min-height: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap) + var(--night-logo-metadata-gap));
     }
 
     #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) ~ .detailPageWrapperContainer .nameContainer > .parentName:first-child {
-        padding-top: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap));
+        padding-top: calc(var(--night-legacy-logo-height) + var(--night-legacy-logo-gap) + var(--night-logo-metadata-gap));
     }
 
     .layout-mobile #itemDetailPage > .detailLogo:not(.hide):-webkit-any([data-src], [style*="background-image: url"]) {
